@@ -145,8 +145,8 @@ class Organizations:
         see the organization it is already bound to.
 
         Args:
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -298,8 +298,8 @@ class AsyncOrganizations:
         see the organization it is already bound to.
 
         Args:
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 

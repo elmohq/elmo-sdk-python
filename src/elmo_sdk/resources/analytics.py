@@ -213,8 +213,8 @@ class Domains:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the domain, across every domain cited in the window.
             category: Only rows in this category, as the dashboard classifies them for this brand: `brand`, `competitor`, `editorial`, `reviews`, `ecommerce`, `social`, `developer`, `pr`, `reference`, `institutional` or `other`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -288,8 +288,8 @@ class URLs:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the URL or page title, across every URL cited in the window.
             category: Only rows in this category, as the dashboard classifies them for this brand: `brand`, `competitor`, `editorial`, `reviews`, `ecommerce`, `social`, `developer`, `pr`, `reference`, `institutional` or `other`.
             page_type: Only pages of this type, e.g. `article`, `review` or `product`.
@@ -462,8 +462,8 @@ class QueryFanout:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the search, across every search run in the window.
             **options: What one call may set for itself, overriding the client it goes through.
         """
@@ -610,8 +610,8 @@ class AsyncDomains:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the domain, across every domain cited in the window.
             category: Only rows in this category, as the dashboard classifies them for this brand: `brand`, `competitor`, `editorial`, `reviews`, `ecommerce`, `social`, `developer`, `pr`, `reference`, `institutional` or `other`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -685,8 +685,8 @@ class AsyncURLs:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the URL or page title, across every URL cited in the window.
             category: Only rows in this category, as the dashboard classifies them for this brand: `brand`, `competitor`, `editorial`, `reviews`, `ecommerce`, `social`, `developer`, `pr`, `reference`, `institutional` or `other`.
             page_type: Only pages of this type, e.g. `article`, `review` or `product`.
@@ -859,8 +859,8 @@ class AsyncQueryFanout:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. The default is large enough that most windows fit on the first page. Defaults to `1000`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the search, across every search run in the window.
             **options: What one call may set for itself, overriding the client it goes through.
         """

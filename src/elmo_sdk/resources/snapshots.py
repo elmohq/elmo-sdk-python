@@ -63,8 +63,8 @@ class Snapshot:
             prompt_id: The ID of the prompt
             start_date: Start of date range (YYYY-MM-DD)
             end_date: End of date range (YYYY-MM-DD)
-            k_mentions: Number of top competitor entities to return in mentionsTopK. Defaults to `5`.
-            k_citations: Number of top cited URLs to return in citedUrlsTopK. Defaults to `10`.
+            k_mentions: Number of top competitor entities to return in mentionsTopK. A value outside the range returns a 400. Defaults to `5`.
+            k_citations: Number of top cited URLs to return in citedUrlsTopK. A value outside the range returns a 400. Defaults to `10`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -134,8 +134,8 @@ class AsyncSnapshot:
             prompt_id: The ID of the prompt
             start_date: Start of date range (YYYY-MM-DD)
             end_date: End of date range (YYYY-MM-DD)
-            k_mentions: Number of top competitor entities to return in mentionsTopK. Defaults to `5`.
-            k_citations: Number of top cited URLs to return in citedUrlsTopK. Defaults to `10`.
+            k_mentions: Number of top competitor entities to return in mentionsTopK. A value outside the range returns a 400. Defaults to `5`.
+            k_citations: Number of top cited URLs to return in citedUrlsTopK. A value outside the range returns a 400. Defaults to `10`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 

@@ -88,8 +88,8 @@ class Reports:
         Requires an instance admin key; organization keys receive `403`.
 
         Args:
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -182,7 +182,7 @@ class Reports:
 
         Args:
             report_id: The ID of the report
-            k_mentions: Number of top competitor entities to return in each prompt's mentionsTopK. Defaults to `5`.
+            k_mentions: Number of top competitor entities to return in each prompt's mentionsTopK. A value outside the range returns a 400. Defaults to `5`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -242,8 +242,8 @@ class AsyncReports:
         Requires an instance admin key; organization keys receive `403`.
 
         Args:
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -337,7 +337,7 @@ class AsyncReports:
 
         Args:
             report_id: The ID of the report
-            k_mentions: Number of top competitor entities to return in each prompt's mentionsTopK. Defaults to `5`.
+            k_mentions: Number of top competitor entities to return in each prompt's mentionsTopK. A value outside the range returns a 400. Defaults to `5`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 

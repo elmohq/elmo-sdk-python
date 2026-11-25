@@ -122,8 +122,8 @@ class Prompts:
 
         Args:
             brand_id: Filter prompts by brand ID
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. This list had no ceiling before, so the maximum is set to bound a runaway query rather than to change what an existing caller gets back. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
             tags: Comma-separated tags. A prompt matches if it carries any of them.
             q: Case-insensitive substring match on prompt text.
@@ -380,8 +380,8 @@ class AsyncPrompts:
 
         Args:
             brand_id: Filter prompts by brand ID
-            page: Page number, 1-based. Defaults to `1`.
-            limit: Items per page. Values above the maximum are clamped, not rejected. This list had no ceiling before, so the maximum is set to bound a runaway query rather than to change what an existing caller gets back. Defaults to `20`.
+            page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
+            limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
             tags: Comma-separated tags. A prompt matches if it carries any of them.
             q: Case-insensitive substring match on prompt text.
