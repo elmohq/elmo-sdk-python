@@ -11,7 +11,7 @@ from .shared.pagination import Pagination
 
 class CreateBrandRequestCompetitorsItem(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(extra="allow")
-    aliases: list[str] = []
+    aliases: Annotated[list[str], Field(max_length=50)] = []
     domains: list[str] = []
     name: Annotated[str, Field(min_length=1)]
 
@@ -42,7 +42,7 @@ class CreateBrandRequest(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(
         validate_by_name=True, use_attribute_docstrings=True, extra="allow"
     )
-    aliases: list[str] | None = None
+    aliases: Annotated[list[str], Field(max_length=50)] | None = None
     competitors: list[CreateBrandRequestCompetitorsItem] | None = None
     domains: Annotated[list[str], Field(min_length=1)]
     """Brand domains. The first entry is the primary website; remaining entries are
@@ -77,7 +77,7 @@ class UpdateBrandRequest(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(
         validate_by_name=True, use_attribute_docstrings=True, extra="allow"
     )
-    aliases: list[str] | None = None
+    aliases: Annotated[list[str], Field(max_length=50)] | None = None
     brand_name: str | None = Field(
         default=None,
         min_length=1,

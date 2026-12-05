@@ -1,8 +1,8 @@
 {
   "targets": {
     "python": {
-      "commit": "61b902b0cc6429f485a7876ed4ad780add9833cc",
-      "contract": "sha256:c1f93d0ae39f14a0a4327b03aa2aee67b10a1adb4833ef4ab5f2da8a04d15639",
+      "commit": "dd73c7ad9532960a4614f55ba59cc688102da0af",
+      "contract": "sha256:c8293b0134d823ba14122918f4d34ba2e49577329d8e331080493219d961f847",
       "generator": "0.0.24",
       "since": {
         "commit": "d586b6391f871afe998c9b4818473ef76838befe",

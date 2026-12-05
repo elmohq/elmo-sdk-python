@@ -171,7 +171,7 @@ class Competitors:
             brand_id=validate_field(CreateCompetitorRequest, "brandId", brand_id),
             name=validate_field(CreateCompetitorRequest, "name", name),
             domains=domains,
-            aliases=aliases,
+            aliases=validate_field(CreateCompetitorRequest, "aliases", aliases),
         )
         call_options = extend_body(
             merge_params(
@@ -276,7 +276,7 @@ class Competitors:
             competitor_id=competitor_id,
             name=validate_field(UpdateCompetitorRequest, "name", name),
             domains=domains,
-            aliases=aliases,
+            aliases=validate_field(UpdateCompetitorRequest, "aliases", aliases),
         )
         call_options = extend_body(
             merge_params(
@@ -388,7 +388,7 @@ class AsyncCompetitors:
             brand_id=validate_field(CreateCompetitorRequest, "brandId", brand_id),
             name=validate_field(CreateCompetitorRequest, "name", name),
             domains=domains,
-            aliases=aliases,
+            aliases=validate_field(CreateCompetitorRequest, "aliases", aliases),
         )
         call_options = extend_body(
             merge_params(
@@ -494,7 +494,7 @@ class AsyncCompetitors:
             competitor_id=competitor_id,
             name=validate_field(UpdateCompetitorRequest, "name", name),
             domains=domains,
-            aliases=aliases,
+            aliases=validate_field(UpdateCompetitorRequest, "aliases", aliases),
         )
         call_options = extend_body(
             merge_params(

@@ -46,7 +46,7 @@ class CreateCompetitorRequest(BaseModel):
     model_config: ClassVar[ConfigDict] = ConfigDict(
         validate_by_name=True, extra="allow"
     )
-    aliases: list[str] | None = None
+    aliases: Annotated[list[str], Field(max_length=50)] | None = None
     brand_id: str = Field(
         ..., min_length=1, validation_alias="brandId", serialization_alias="brandId"
     )
@@ -59,7 +59,7 @@ class UpdateCompetitorRequest(BaseModel):
     the stored values verbatim."""
 
     model_config: ClassVar[ConfigDict] = ConfigDict(extra="allow")
-    aliases: list[str] | None = None
+    aliases: Annotated[list[str], Field(max_length=50)] | None = None
     domains: list[str] | None = None
     name: Annotated[str, Field(min_length=1)] | None = None
 

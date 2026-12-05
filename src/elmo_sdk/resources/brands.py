@@ -199,7 +199,7 @@ class Brands:
             id=validate_field(CreateBrandRequest, "id", id),
             name=validate_field(CreateBrandRequest, "name", name),
             domains=validate_field(CreateBrandRequest, "domains", domains),
-            aliases=aliases,
+            aliases=validate_field(CreateBrandRequest, "aliases", aliases),
             competitors=validate_input(
                 builtins.list[CreateBrandRequestCompetitorsItem], competitors
             ),
@@ -283,7 +283,7 @@ class Brands:
             brand_id=brand_id,
             brand_name=validate_field(UpdateBrandRequest, "brandName", brand_name),
             domains=validate_field(UpdateBrandRequest, "domains", domains),
-            aliases=aliases,
+            aliases=validate_field(UpdateBrandRequest, "aliases", aliases),
             enabled=enabled,
         )
         call_options = extend_body(
@@ -478,7 +478,7 @@ class AsyncBrands:
             id=validate_field(CreateBrandRequest, "id", id),
             name=validate_field(CreateBrandRequest, "name", name),
             domains=validate_field(CreateBrandRequest, "domains", domains),
-            aliases=aliases,
+            aliases=validate_field(CreateBrandRequest, "aliases", aliases),
             competitors=validate_input(
                 builtins.list[CreateBrandRequestCompetitorsItem], competitors
             ),
@@ -565,7 +565,7 @@ class AsyncBrands:
             brand_id=brand_id,
             brand_name=validate_field(UpdateBrandRequest, "brandName", brand_name),
             domains=validate_field(UpdateBrandRequest, "domains", domains),
-            aliases=aliases,
+            aliases=validate_field(UpdateBrandRequest, "aliases", aliases),
             enabled=enabled,
         )
         call_options = extend_body(
