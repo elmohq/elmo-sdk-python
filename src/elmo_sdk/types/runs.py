@@ -96,6 +96,10 @@ class RunSummary(BaseModel):
         validation_alias="competitorsMentioned",
         serialization_alias="competitorsMentioned",
     )
+    country: str | None
+    """The country the provider was asked to answer from. Null where it was told none: a
+    model called without web search, a provider answering from its own default location,
+    or a run from before prompts had a country."""
     created_at: datetime = Field(
         ..., validation_alias="createdAt", serialization_alias="createdAt"
     )
@@ -161,6 +165,10 @@ class Run(BaseModel):
         validation_alias="competitorsMentioned",
         serialization_alias="competitorsMentioned",
     )
+    country: str | None
+    """The country the provider was asked to answer from. Null where it was told none: a
+    model called without web search, a provider answering from its own default location,
+    or a run from before prompts had a country."""
     created_at: datetime = Field(
         ..., validation_alias="createdAt", serialization_alias="createdAt"
     )

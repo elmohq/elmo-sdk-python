@@ -44,10 +44,16 @@ class CreateBrandRequest(BaseModel):
     )
     aliases: Annotated[list[str], Field(max_length=50)] | None = None
     competitors: list[CreateBrandRequestCompetitorsItem] | None = None
+    country: str | None = None
+    """The country prompts are asked from unless they set their own. ISO 3166-1 alpha-2,
+    from the supported list in the countries and languages guide. Defaults to `US`."""
     domains: Annotated[list[str], Field(min_length=1)]
     """Brand domains. The first entry is the primary website; remaining entries are
     additional domains."""
     id: Annotated[str, Field(min_length=1)]
+    language: str | None = None
+    """The language prompts are written in unless they set their own. ISO 639-1, from
+    the supported list in the countries and languages guide. Defaults to `en`."""
     name: Annotated[str, Field(min_length=1)]
     organization_id: str | None = Field(
         default=None,
@@ -84,6 +90,10 @@ class UpdateBrandRequest(BaseModel):
         validation_alias="brandName",
         serialization_alias="brandName",
     )
+    country: str | None = None
+    """The brand's default country. ISO 3166-1 alpha-2 country, from the supported list
+    in the countries and languages guide. Changing it moves every prompt that sets none
+    of its own."""
     domains: Annotated[list[str], Field(min_length=1)] | None = None
     """Brand domains. The first entry is the primary website; remaining entries are
     additional domains."""
@@ -92,6 +102,9 @@ class UpdateBrandRequest(BaseModel):
     key**: setting it with an organization key is a `403`, because disabling ends
     tracking silently while the plan keeps being billed and no dashboard control does it
     at any role."""
+    language: str | None = None
+    """The brand's default language. ISO 639-1 language, from the supported list in the
+    countries and languages guide. Changing it does not translate any prompt."""
 
 
 class Brand(BaseModel):
@@ -99,6 +112,9 @@ class Brand(BaseModel):
         validate_by_name=True, use_attribute_docstrings=True, extra="allow"
     )
     aliases: list[str]
+    country: str
+    """The country prompts are asked from unless they set their own. Defaults to
+    `US`."""
     created_at: datetime = Field(
         ..., validation_alias="createdAt", serialization_alias="createdAt"
     )
@@ -118,6 +134,9 @@ class Brand(BaseModel):
     """Models this brand is tracked on. Null means the deployment default."""
     id: str
     """User-supplied brand identifier (e.g. "acme")"""
+    language: str
+    """The language prompts are written in unless they set their own. Defaults to
+    `en`."""
     name: str
     onboarded: bool
     organization_id: str = Field(

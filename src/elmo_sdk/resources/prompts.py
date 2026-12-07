@@ -113,6 +113,9 @@ class Prompts:
         limit: int | Missing = MISSING,
         enabled: bool | Missing = MISSING,
         tags: str | Missing = MISSING,
+        parent_id: UUID | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         q: str | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> Page[Prompt]:
@@ -126,6 +129,9 @@ class Prompts:
             limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
             tags: Comma-separated tags. A prompt matches if it carries any of them.
+            parent_id: Only the variants of this prompt.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. A prompt matches if it is asked from any of them. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. A prompt matches if it is written in any of them. A code outside the supported list is a `400`.
             q: Case-insensitive substring match on prompt text.
             **options: What one call may set for itself, overriding the client it goes through.
         """
@@ -139,6 +145,9 @@ class Prompts:
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "enabled"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "parent_id", "map": "parentId"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "q"},
             ],
             brand_id=brand_id,
@@ -146,6 +155,9 @@ class Prompts:
             limit=limit,
             enabled=enabled,
             tags=tags,
+            parent_id=parent_id,
+            countries=countries,
+            languages=languages,
             q=q,
         )
         call_options = merge_params(
@@ -161,6 +173,9 @@ class Prompts:
         brand_id: str,
         value: str,
         tags: SequenceNotStr[str] | Missing = MISSING,
+        parent_id: UUID | Missing = MISSING,
+        country: str | None | Missing = MISSING,
+        language: str | None | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> CreatePromptResponse:
         """Create a new prompt
@@ -172,6 +187,9 @@ class Prompts:
             brand_id: Brand identifier this prompt belongs to
             value: The prompt text
             tags: User-defined tags for categorizing this prompt
+            parent_id: The id of an existing prompt in the same brand, to add this prompt as a variant of it. Naming a variant adds this one beside it, under the same parent.
+            country: Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Omit or send null to follow the brand. Each model uses it where its provider accepts a country.
+            language: Language the prompt is written in. ISO 639-1 language, from the supported list in the countries and languages guide. Omitted, it is detected from the text when that is clearly not the brand's language; send null to follow the brand regardless. The text is sent as written; it is not translated.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -182,10 +200,16 @@ class Prompts:
                 {"in": "body", "key": "brand_id", "map": "brandId"},
                 {"in": "body", "key": "value"},
                 {"in": "body", "key": "tags"},
+                {"in": "body", "key": "parent_id", "map": "parentId"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             brand_id=validate_field(CreatePromptRequest, "brandId", brand_id),
             value=validate_field(CreatePromptRequest, "value", value),
             tags=tags,
+            parent_id=parent_id,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(
@@ -266,6 +290,9 @@ class Prompts:
         enabled: bool | Missing = MISSING,
         tags: SequenceNotStr[str] | Missing = MISSING,
         premium_models: SequenceNotStr[str] | Missing = MISSING,
+        parent_id: UUID | None | Missing = MISSING,
+        country: str | None | Missing = MISSING,
+        language: str | None | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> UpdatePromptResponse:
         """Update a prompt
@@ -279,6 +306,9 @@ class Prompts:
             enabled: Whether the prompt is enabled
             tags: User-defined tags for categorizing this prompt
             premium_models: Replaces the prompt's grounded models. Checked against the organization's premium pool.
+            parent_id: Makes the prompt a variant of another prompt in the same brand, taking its own variants with it. Naming one of its own variants swaps the two. Null makes a variant stand on its own.
+            country: Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Null follows the brand.
+            language: Language the prompt is written in. ISO 639-1 language, from the supported list in the countries and languages guide. Null follows the brand. Changing `value` never changes it. The text is not translated.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -291,12 +321,18 @@ class Prompts:
                 {"in": "body", "key": "enabled"},
                 {"in": "body", "key": "tags"},
                 {"in": "body", "key": "premium_models", "map": "premiumModels"},
+                {"in": "body", "key": "parent_id", "map": "parentId"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             prompt_id=prompt_id,
             value=validate_field(UpdatePromptRequest, "value", value),
             enabled=enabled,
             tags=tags,
             premium_models=premium_models,
+            parent_id=parent_id,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(
@@ -371,6 +407,9 @@ class AsyncPrompts:
         limit: int | Missing = MISSING,
         enabled: bool | Missing = MISSING,
         tags: str | Missing = MISSING,
+        parent_id: UUID | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         q: str | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> AsyncPage[Prompt]:
@@ -384,6 +423,9 @@ class AsyncPrompts:
             limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
             tags: Comma-separated tags. A prompt matches if it carries any of them.
+            parent_id: Only the variants of this prompt.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. A prompt matches if it is asked from any of them. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. A prompt matches if it is written in any of them. A code outside the supported list is a `400`.
             q: Case-insensitive substring match on prompt text.
             **options: What one call may set for itself, overriding the client it goes through.
         """
@@ -397,6 +439,9 @@ class AsyncPrompts:
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "enabled"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "parent_id", "map": "parentId"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "q"},
             ],
             brand_id=brand_id,
@@ -404,6 +449,9 @@ class AsyncPrompts:
             limit=limit,
             enabled=enabled,
             tags=tags,
+            parent_id=parent_id,
+            countries=countries,
+            languages=languages,
             q=q,
         )
         call_options = merge_params(
@@ -419,6 +467,9 @@ class AsyncPrompts:
         brand_id: str,
         value: str,
         tags: SequenceNotStr[str] | Missing = MISSING,
+        parent_id: UUID | Missing = MISSING,
+        country: str | None | Missing = MISSING,
+        language: str | None | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> CreatePromptResponse:
         """Create a new prompt
@@ -430,6 +481,9 @@ class AsyncPrompts:
             brand_id: Brand identifier this prompt belongs to
             value: The prompt text
             tags: User-defined tags for categorizing this prompt
+            parent_id: The id of an existing prompt in the same brand, to add this prompt as a variant of it. Naming a variant adds this one beside it, under the same parent.
+            country: Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Omit or send null to follow the brand. Each model uses it where its provider accepts a country.
+            language: Language the prompt is written in. ISO 639-1 language, from the supported list in the countries and languages guide. Omitted, it is detected from the text when that is clearly not the brand's language; send null to follow the brand regardless. The text is sent as written; it is not translated.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -440,10 +494,16 @@ class AsyncPrompts:
                 {"in": "body", "key": "brand_id", "map": "brandId"},
                 {"in": "body", "key": "value"},
                 {"in": "body", "key": "tags"},
+                {"in": "body", "key": "parent_id", "map": "parentId"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             brand_id=validate_field(CreatePromptRequest, "brandId", brand_id),
             value=validate_field(CreatePromptRequest, "value", value),
             tags=tags,
+            parent_id=parent_id,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(
@@ -525,6 +585,9 @@ class AsyncPrompts:
         enabled: bool | Missing = MISSING,
         tags: SequenceNotStr[str] | Missing = MISSING,
         premium_models: SequenceNotStr[str] | Missing = MISSING,
+        parent_id: UUID | None | Missing = MISSING,
+        country: str | None | Missing = MISSING,
+        language: str | None | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> UpdatePromptResponse:
         """Update a prompt
@@ -538,6 +601,9 @@ class AsyncPrompts:
             enabled: Whether the prompt is enabled
             tags: User-defined tags for categorizing this prompt
             premium_models: Replaces the prompt's grounded models. Checked against the organization's premium pool.
+            parent_id: Makes the prompt a variant of another prompt in the same brand, taking its own variants with it. Naming one of its own variants swaps the two. Null makes a variant stand on its own.
+            country: Country to ask the prompt from. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Null follows the brand.
+            language: Language the prompt is written in. ISO 639-1 language, from the supported list in the countries and languages guide. Null follows the brand. Changing `value` never changes it. The text is not translated.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -550,12 +616,18 @@ class AsyncPrompts:
                 {"in": "body", "key": "enabled"},
                 {"in": "body", "key": "tags"},
                 {"in": "body", "key": "premium_models", "map": "premiumModels"},
+                {"in": "body", "key": "parent_id", "map": "parentId"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             prompt_id=prompt_id,
             value=validate_field(UpdatePromptRequest, "value", value),
             enabled=enabled,
             tags=tags,
             premium_models=premium_models,
+            parent_id=parent_id,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(

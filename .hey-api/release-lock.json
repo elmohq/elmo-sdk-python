@@ -1,16 +1,16 @@
 {
   "targets": {
     "python": {
-      "commit": "dd73c7ad9532960a4614f55ba59cc688102da0af",
-      "contract": "sha256:c8293b0134d823ba14122918f4d34ba2e49577329d8e331080493219d961f847",
+      "commit": "506eea6cd6253e78baf5003048c129c4026fe307",
+      "contract": "sha256:6eb3a2c78a94a5f783ac3dd1253e3cff5c18e18b0a1c05619afd7e1a3e02808d",
       "generator": "0.0.24",
       "since": {
-        "commit": "d586b6391f871afe998c9b4818473ef76838befe",
-        "contract": "sha256:af3fc0a88656d69d2188c6078871281bf12fbd9a418f244bac980ee6c929a2ae",
+        "commit": "dd73c7ad9532960a4614f55ba59cc688102da0af",
+        "contract": "sha256:c8293b0134d823ba14122918f4d34ba2e49577329d8e331080493219d961f847",
         "generator": "0.0.24",
-        "version": "0.4.0"
+        "version": "0.5.0"
       },
-      "version": "0.5.0"
+      "version": "0.5.1"
     }
   },
   "version": 1

@@ -160,6 +160,8 @@ class Brands:
             CreateBrandRequestPromptsItem | CreateBrandRequestPromptsItemDict
         ]
         | Missing = MISSING,
+        country: str | Missing = MISSING,
+        language: str | Missing = MISSING,
         organization_id: str | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> CreateBrandResponse:
@@ -175,6 +177,8 @@ class Brands:
 
         Args:
             domains: Brand domains. The first entry is the primary website; remaining entries are additional domains.
+            country: The country prompts are asked from unless they set their own. ISO 3166-1 alpha-2, from the supported list in the countries and languages guide. Defaults to `US`.
+            language: The language prompts are written in unless they set their own. ISO 639-1, from the supported list in the countries and languages guide. Defaults to `en`.
             organization_id: Organization to create the brand in. **Organization key**, Omitted: creates in the key's own organization. **Organization key**, Present: must name the key's own organization; any other value is a `400`. **Admin key**, Omitted: provisions a new organization named after the brand id. **Admin key**, Present: creates in the named organization, which must already exist — `404` if it does not. An admin key omitting this field is currently the only way to create an organization over the API.
             **options: What one call may set for itself, overriding the client it goes through.
         """
@@ -194,6 +198,8 @@ class Brands:
                 {"in": "body", "key": "aliases"},
                 {"in": "body", "key": "competitors"},
                 {"in": "body", "key": "prompts"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
                 {"in": "body", "key": "organization_id", "map": "organizationId"},
             ],
             id=validate_field(CreateBrandRequest, "id", id),
@@ -206,6 +212,8 @@ class Brands:
             prompts=validate_input(
                 builtins.list[CreateBrandRequestPromptsItem], prompts
             ),
+            country=country,
+            language=language,
             organization_id=validate_field(
                 CreateBrandRequest, "organizationId", organization_id
             ),
@@ -256,6 +264,8 @@ class Brands:
         domains: SequenceNotStr[str] | Missing = MISSING,
         aliases: SequenceNotStr[str] | Missing = MISSING,
         enabled: bool | Missing = MISSING,
+        country: str | Missing = MISSING,
+        language: str | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> UpdateBrandResponse:
         """Update a brand
@@ -267,6 +277,8 @@ class Brands:
             brand_id: Brand identifier
             domains: Brand domains. The first entry is the primary website; remaining entries are additional domains.
             enabled: Whether the brand is sampled at all. **Modifiable only with an instance admin key**: setting it with an organization key is a `403`, because disabling ends tracking silently while the plan keeps being billed and no dashboard control does it at any role.
+            country: The brand's default country. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Changing it moves every prompt that sets none of its own.
+            language: The brand's default language. ISO 639-1 language, from the supported list in the countries and languages guide. Changing it does not translate any prompt.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -279,12 +291,16 @@ class Brands:
                 {"in": "body", "key": "domains"},
                 {"in": "body", "key": "aliases"},
                 {"in": "body", "key": "enabled"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             brand_id=brand_id,
             brand_name=validate_field(UpdateBrandRequest, "brandName", brand_name),
             domains=validate_field(UpdateBrandRequest, "domains", domains),
             aliases=validate_field(UpdateBrandRequest, "aliases", aliases),
             enabled=enabled,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(
@@ -439,6 +455,8 @@ class AsyncBrands:
             CreateBrandRequestPromptsItem | CreateBrandRequestPromptsItemDict
         ]
         | Missing = MISSING,
+        country: str | Missing = MISSING,
+        language: str | Missing = MISSING,
         organization_id: str | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> CreateBrandResponse:
@@ -454,6 +472,8 @@ class AsyncBrands:
 
         Args:
             domains: Brand domains. The first entry is the primary website; remaining entries are additional domains.
+            country: The country prompts are asked from unless they set their own. ISO 3166-1 alpha-2, from the supported list in the countries and languages guide. Defaults to `US`.
+            language: The language prompts are written in unless they set their own. ISO 639-1, from the supported list in the countries and languages guide. Defaults to `en`.
             organization_id: Organization to create the brand in. **Organization key**, Omitted: creates in the key's own organization. **Organization key**, Present: must name the key's own organization; any other value is a `400`. **Admin key**, Omitted: provisions a new organization named after the brand id. **Admin key**, Present: creates in the named organization, which must already exist — `404` if it does not. An admin key omitting this field is currently the only way to create an organization over the API.
             **options: What one call may set for itself, overriding the client it goes through.
         """
@@ -473,6 +493,8 @@ class AsyncBrands:
                 {"in": "body", "key": "aliases"},
                 {"in": "body", "key": "competitors"},
                 {"in": "body", "key": "prompts"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
                 {"in": "body", "key": "organization_id", "map": "organizationId"},
             ],
             id=validate_field(CreateBrandRequest, "id", id),
@@ -485,6 +507,8 @@ class AsyncBrands:
             prompts=validate_input(
                 builtins.list[CreateBrandRequestPromptsItem], prompts
             ),
+            country=country,
+            language=language,
             organization_id=validate_field(
                 CreateBrandRequest, "organizationId", organization_id
             ),
@@ -538,6 +562,8 @@ class AsyncBrands:
         domains: SequenceNotStr[str] | Missing = MISSING,
         aliases: SequenceNotStr[str] | Missing = MISSING,
         enabled: bool | Missing = MISSING,
+        country: str | Missing = MISSING,
+        language: str | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> UpdateBrandResponse:
         """Update a brand
@@ -549,6 +575,8 @@ class AsyncBrands:
             brand_id: Brand identifier
             domains: Brand domains. The first entry is the primary website; remaining entries are additional domains.
             enabled: Whether the brand is sampled at all. **Modifiable only with an instance admin key**: setting it with an organization key is a `403`, because disabling ends tracking silently while the plan keeps being billed and no dashboard control does it at any role.
+            country: The brand's default country. ISO 3166-1 alpha-2 country, from the supported list in the countries and languages guide. Changing it moves every prompt that sets none of its own.
+            language: The brand's default language. ISO 639-1 language, from the supported list in the countries and languages guide. Changing it does not translate any prompt.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -561,12 +589,16 @@ class AsyncBrands:
                 {"in": "body", "key": "domains"},
                 {"in": "body", "key": "aliases"},
                 {"in": "body", "key": "enabled"},
+                {"in": "body", "key": "country"},
+                {"in": "body", "key": "language"},
             ],
             brand_id=brand_id,
             brand_name=validate_field(UpdateBrandRequest, "brandName", brand_name),
             domains=validate_field(UpdateBrandRequest, "domains", domains),
             aliases=validate_field(UpdateBrandRequest, "aliases", aliases),
             enabled=enabled,
+            country=country,
+            language=language,
         )
         call_options = extend_body(
             merge_params(

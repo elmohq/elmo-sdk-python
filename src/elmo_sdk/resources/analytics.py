@@ -120,6 +120,8 @@ class Analytics:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> GetBrandAnalyticsResponse:
         """Get a brand's analytics
@@ -136,6 +138,8 @@ class Analytics:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -148,12 +152,16 @@ class Analytics:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
             ],
             brand_id=brand_id,
             start=start,
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
         )
         call_options = merge_params(
             call_options, rename_options(keyword_options(options, RequestOptions))
@@ -196,6 +204,8 @@ class Domains:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -213,6 +223,8 @@ class Domains:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the domain, across every domain cited in the window.
@@ -229,6 +241,8 @@ class Domains:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -239,6 +253,8 @@ class Domains:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
@@ -271,6 +287,8 @@ class URLs:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -288,6 +306,8 @@ class URLs:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the URL or page title, across every URL cited in the window.
@@ -305,6 +325,8 @@ class URLs:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -316,6 +338,8 @@ class URLs:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
@@ -369,6 +393,8 @@ class PromptPerformance:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         **options: Unpack[RequestOptions],
     ) -> ListBrandPromptPerformanceResponse:
         """List prompt performance
@@ -385,6 +411,8 @@ class PromptPerformance:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -397,12 +425,16 @@ class PromptPerformance:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
             ],
             brand_id=brand_id,
             start=start,
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
         )
         call_options = merge_params(
             call_options, rename_options(keyword_options(options, RequestOptions))
@@ -445,6 +477,8 @@ class QueryFanout:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -462,6 +496,8 @@ class QueryFanout:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the search, across every search run in the window.
@@ -477,6 +513,8 @@ class QueryFanout:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -486,6 +524,8 @@ class QueryFanout:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
@@ -517,6 +557,8 @@ class AsyncAnalytics:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> GetBrandAnalyticsResponse:
         """Get a brand's analytics
@@ -533,6 +575,8 @@ class AsyncAnalytics:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -545,12 +589,16 @@ class AsyncAnalytics:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
             ],
             brand_id=brand_id,
             start=start,
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
         )
         call_options = merge_params(
             call_options, rename_options(keyword_options(options, AsyncRequestOptions))
@@ -593,6 +641,8 @@ class AsyncDomains:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -610,6 +660,8 @@ class AsyncDomains:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the domain, across every domain cited in the window.
@@ -626,6 +678,8 @@ class AsyncDomains:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -636,6 +690,8 @@ class AsyncDomains:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
@@ -668,6 +724,8 @@ class AsyncURLs:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -685,6 +743,8 @@ class AsyncURLs:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the URL or page title, across every URL cited in the window.
@@ -702,6 +762,8 @@ class AsyncURLs:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -713,6 +775,8 @@ class AsyncURLs:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
@@ -766,6 +830,8 @@ class AsyncPromptPerformance:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         **options: Unpack[AsyncRequestOptions],
     ) -> ListBrandPromptPerformanceResponse:
         """List prompt performance
@@ -782,6 +848,8 @@ class AsyncPromptPerformance:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
         """
 
@@ -794,12 +862,16 @@ class AsyncPromptPerformance:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
             ],
             brand_id=brand_id,
             start=start,
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
         )
         call_options = merge_params(
             call_options, rename_options(keyword_options(options, AsyncRequestOptions))
@@ -842,6 +914,8 @@ class AsyncQueryFanout:
         end: datetime,
         model: str | Missing = MISSING,
         tags: str | Missing = MISSING,
+        countries: str | Missing = MISSING,
+        languages: str | Missing = MISSING,
         page: int | Missing = MISSING,
         limit: int | Missing = MISSING,
         q: str | Missing = MISSING,
@@ -859,6 +933,8 @@ class AsyncQueryFanout:
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
             tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
+            languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. The default is large enough that most windows fit on the first page. Defaults to `1000`.
             q: Case-insensitive substring match on the search, across every search run in the window.
@@ -874,6 +950,8 @@ class AsyncQueryFanout:
                 {"in": "query", "key": "end"},
                 {"in": "query", "key": "model"},
                 {"in": "query", "key": "tags"},
+                {"in": "query", "key": "countries"},
+                {"in": "query", "key": "languages"},
                 {"in": "query", "key": "page"},
                 {"in": "query", "key": "limit"},
                 {"in": "query", "key": "q"},
@@ -883,6 +961,8 @@ class AsyncQueryFanout:
             end=end,
             model=model,
             tags=tags,
+            countries=countries,
+            languages=languages,
             page=page,
             limit=limit,
             q=q,
