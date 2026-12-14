@@ -128,7 +128,7 @@ class Prompts:
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
-            tags: Comma-separated tags. A prompt matches if it carries any of them.
+            tags: Comma-separated tags. A prompt matches only if it carries all of them.
             parent_id: Only the variants of this prompt.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. A prompt matches if it is asked from any of them. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. A prompt matches if it is written in any of them. A code outside the supported list is a `400`.
@@ -422,7 +422,7 @@ class AsyncPrompts:
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
             limit: Items per page. A value outside the range returns a 400. Defaults to `20`.
             enabled: Only prompts with this tracking state.
-            tags: Comma-separated tags. A prompt matches if it carries any of them.
+            tags: Comma-separated tags. A prompt matches only if it carries all of them.
             parent_id: Only the variants of this prompt.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. A prompt matches if it is asked from any of them. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. A prompt matches if it is written in any of them. A code outside the supported list is a `400`.

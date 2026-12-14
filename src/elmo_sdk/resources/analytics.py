@@ -137,7 +137,7 @@ class Analytics:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -222,7 +222,7 @@ class Domains:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
@@ -305,7 +305,7 @@ class URLs:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
@@ -410,7 +410,7 @@ class PromptPerformance:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -495,7 +495,7 @@ class QueryFanout:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
@@ -574,7 +574,7 @@ class AsyncAnalytics:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -659,7 +659,7 @@ class AsyncDomains:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
@@ -742,7 +742,7 @@ class AsyncURLs:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.
@@ -847,7 +847,7 @@ class AsyncPromptPerformance:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             **options: What one call may set for itself, overriding the client it goes through.
@@ -932,7 +932,7 @@ class AsyncQueryFanout:
             start: Inclusive lower bound of the window, an ISO 8601 timestamp such as `2026-01-01T00:00:00Z`. Aligned down to the quarter hour, the grain analytics are aggregated at; where a response repeats the window, it repeats the aligned one. A bare `YYYY-MM-DD` is rejected: that is `/prompts/{promptId}/snapshot`'s spelling and means a local calendar day there.
             end: Exclusive upper bound of the window, an ISO 8601 timestamp, also aligned down to the quarter hour. The window is half-open: a run at exactly `end` is outside it. `start` and `end` inside one quarter-hour bucket leave an empty window and are rejected.
             model: Restrict to one model, e.g. `chatgpt`. See `models.list()`.
-            tags: Comma-separated prompt tags. Only prompts carrying at least one of them are counted.
+            tags: Comma-separated prompt tags. Only prompts carrying all of them are counted.
             countries: Comma-separated ISO 3166-1 alpha-2 country codes, e.g. `US,DE`. Only prompts asked from one of them are counted. A code outside the supported list is a `400`.
             languages: Comma-separated ISO 639-1 language codes, e.g. `en,de`. Only prompts written in one of them are counted. Combined with `countries`, a prompt must match both. A code outside the supported list is a `400`.
             page: Page number, 1-based. A value outside the range returns a 400. Defaults to `1`.

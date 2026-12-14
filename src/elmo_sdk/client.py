@@ -112,7 +112,7 @@ if TYPE_CHECKING:
         ToolsWithResponse,
     )
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 """The version of this package."""
 
 
